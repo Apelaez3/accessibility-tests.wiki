@@ -179,3 +179,5 @@ Durante la ejecución, se obtuvieron los siguientes resultados en la consola:
 ## 7. **Conclusión**
 
 El proceso de pruebas de internacionalización se completó con éxito. Todas las claves de traducción fueron extraídas correctamente y se validó que las traducciones estuvieran completas y correctamente formateadas en los archivos JSON. Además, la configuración de idiomas fue correcta.
+
+<img width="532" alt="image" src="https://github.com/user-attachments/assets/2920110c-34c2-4f7b-8105-4c141846ea91" />
