@@ -1,6 +1,6 @@
 # Documentación de Pruebas de Internacionalización
 
-Este documento detalla el proceso seguido para probar que el producto (aplicación) tenga soporte para internacionalización utilizando `i18next-scanner`.
+Dentro de este documento se ha  detalla el proceso llevado a cabo para probar que el producto (CCP) tenga soporte para internacionalización utilizando `i18next-scanner`.
 
 ## 1. **Instalación de Dependencias**
 
