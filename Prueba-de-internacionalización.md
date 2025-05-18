@@ -87,34 +87,50 @@ Se creó un script de shell llamado `test-i18n.sh` para automatizar el proceso d
 
 ### Código del script test-i18n.sh:
 
-```bash
-#!/bin/bash
+```#!/bin/bash
+# test-i18n.sh
+# Script para validar la internacionalización de la aplicación Angular/Ionic
 
 echo "===== Pruebas de Internacionalización Automatizadas ====="
-echo "Extrayendo claves de traducción..."
 
-# Ejecutar el script de extracción de claves
+# 1. Extraer claves de traducción del código
+echo "Extrayendo claves de traducción..."
 npm run extract-i18n
 
+# 2. Validar que todas las claves están presentes en los archivos de traducción
 echo "Validando completitud de traducciones..."
-
-# Ejecutar el script de validación de traducciones
 npm run validate-i18n
 
+# 3. Verificar formato de archivos de traducción
 echo "Verificando formato de archivos JSON..."
+for file in src/assets/i18n/*.json; do
+  if jq empty "$file" 2>/dev/null; then
+    echo "✓ $file: Formato JSON válido"
+  else
+    echo "❌ $file: Formato JSON inválido"
+    exit 1
+  fi
+done
 
-# Verificar que los archivos de idioma tengan un formato JSON válido
-npm run lint-json
-
+# 4. Verificar que ambos idiomas soportados tienen las mismas claves
 echo "Verificando equivalencia de claves entre idiomas..."
+ES_KEYS=$(jq -r 'paths | join(".")' src/assets/i18n/es.json | sort)
+EN_KEYS=$(jq -r 'paths | join(".")' src/assets/i18n/en.json | sort)
 
-# Verificar que las claves sean equivalentes en todos los archivos de idioma
-npm run check-keys
+if diff <(echo "$ES_KEYS") <(echo "$EN_KEYS") >/dev/null; then
+  echo "✓ Las claves son equivalentes en ambos idiomas"
+else
+  echo "❌ Hay diferencias en las claves entre idiomas:"
+  diff <(echo "$ES_KEYS") <(echo "$EN_KEYS")
+  exit 1
+fi
 
+# 5. Verificar el soporte de idiomas configurados
 echo "Verificando soporte de idiomas..."
+LANGS=$(grep -o "addLangs\(\[[^\]]*\]\)" src/app/app.module.ts | grep -o "'[^']*'" | tr -d "'")
+echo "Idiomas configurados: $LANGS"
 
-# Verificar los idiomas configurados
-npm run check-languages
+
 
 echo "===== Pruebas de internacionalización completadas ====="
 ```
