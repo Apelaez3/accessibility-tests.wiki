@@ -1,4 +1,4 @@
-# 🧪 Informe Consolidado de Accesibilidad – Evaluación QA
+# 🧪 Informe Consolidado de Accesibilidad 
 
 **Objetivo:** Identificar patrones comunes de violaciones de accesibilidad y proponer acciones correctivas priorizadas para garantizar el cumplimiento de buenas prácticas y estándares como **WCAG 2.1**.
 
